@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcarte - Solution Bancaire pour Haïti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header (caché sur les pages de bienvenue et connexion) -->
+    <header id="main-header" style="display: none;">
+        <div class="container">
+            <div class="logo">
+                <h1>Marcarte</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('dashboard-page')">Accueil</a></li>
+                    <li><a href="#" onclick="showPage('transfer-page')">Transfert</a></li>
+                    <li><a href="#" onclick="showPage('withdraw-page')">Retrait</a></li>
+                    <li><a href="#" onclick="showPage('card-page')">Carte</a></li>
+                    <li><a href="#" onclick="showPage('history-page')">Historique</a></li>
+                    <li><a href="#" onclick="showPage('settings-page')">Paramètres</a></li>
+                    <li id="admin-nav" style="display: none;"><a href="#" onclick="showPage('admin-page')">Admin</a></li>
+                    <li><a href="#" onclick="logout()">Déconnexion</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Welcome Page avec formulaire d'inscription intégré -->
+    <div id="welcome-page" class="page active">
+        <div class="container">
+            <div class="welcome-container">
+                <h1>Bienvenue sur Marcarte</h1>
+                <p>Votre solution bancaire moderne pour Haïti</p>
+                
+                <div class="form-card">
+                    <h3>Créer votre compte</h3>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="fullname">Nom complet</label>
+                            <input type="text" id="fullname" placeholder="Votre nom complet" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-phone">Numéro de téléphone</label>
+                            <input type="tel" id="register-phone" placeholder="Votre numéro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="natcash-number">Numéro Natcash</label>
+                            <input type="text" id="natcash-number" placeholder="Votre numéro Natcash" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="id-document">Pièce d'identité</label>
+                            <div class="file-upload">
+                                <label class="file-upload-label" for="id-document-input">
+                                    <i class="fas fa-upload"></i> Télécharger une pièce d'identité
+                                </label>
+                                <input type="file" id="id-document-input" required>
+                                <span id="file-name">Aucun fichier choisi</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-username">Nom d'utilisateur</label>
+                            <input type="text" id="new-username" placeholder="Choisissez un nom d'utilisateur" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">Mot de passe</label>
+                            <input type="password" id="new-password" placeholder="Créez un mot de passe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password">Confirmer le mot de passe</label>
+                            <input type="password" id="confirm-password" placeholder="Confirmez votre mot de passe" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%">S'inscrire et se connecter</button>
+                    </form>
+                </div>
+                
+                <p style="text-align: center; margin-top: 1.5rem;">
+                    Déjà inscrit? <a href="#" onclick="showLoginForm()" style="color: #3498db;">Se connecter</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page (cachée par défaut) -->
+    <div id="login-page" class="page auth-page-hidden">
+        <div class="container">
+            <div class="welcome-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <button class="btn-secondary" onclick="showRegisterForm()" style="border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Connexion</h2>
+                    <div style="width: 40px;"></div>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Nom d'utilisateur</label>
+                        <input type="text" id="username" placeholder="Entrez votre nom d'utilisateur" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" placeholder="Entrez votre mot de passe" required>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" style="margin-right: 0.5rem;"> Se souvenir de moi
+                        </label>
+                        <a href="#" style="color: #3498db; text-decoration: none;">Mot de passe oublié?</a>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%">Se connecter</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Tableau de Bord</h2>
+                <p>Gérez vos finances en toute simplicité</p>
+            </div>
+
+            <div class="welcome-banner">
+                <h3>Bienvenue, <span id="user-name">Jean</span>!</h3>
+                <p>Nous sommes heureux de vous revoir sur Marcarte</p>
+            </div>
+
+            <div class="balance-card">
+                <h3>Votre Solde</h3>
+                <div class="balance-amount">2,500.00 HTG</div>
+                <p>Solde USD: $15.40</p>
+            </div>
+
+            <div class="quick-actions">
+                <div class="action-btn" onclick="showPage('deposit-page')">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <p>Dépôt</p>
+                </div>
+                <div class="action-btn" onclick="showPage('withdraw-page')">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <p>Retrait</p>
+                </div>
+                <div class="action-btn" onclick="showPage('transfer-page')">
+                    <i class="fas fa-exchange-alt"></i>
+                    <p>Transfert</p>
+                </div>
+                <div class="action-btn" onclick="showPage('card-page')">
+                    <i class="fas fa-credit-card"></i>
+                    <p>Carte</p>
+                </div>
+            </div>
+
+            <div class="recent-activities">
+                <h3>Activités Récentes</h3>
+                <ul class="activity-list" id="user-activities">
+                    <li class="activity-item">
+                        <div>
+                            <p>Dépôt Natcash</p>
+                            <small>12 Sep 2025, 10:30</small>
+                        </div>
+                        <div style="color: #2ecc71;">+1,000 HTG</div>
+                    </li>
+                    <li class="activity-item">
+                        <div>
+                            <p>Commission mensuelle</p>
+                            <small>01 Sep 2025, 00:01</small>
+                        </div>
+                        <div style="color: #e74c3c;">-3.00 USD</div>
+                    </li>
+                    <li class="activity-item">
+                        <div>
+                            <p>Transfert à +509...</p>
+                            <small>30 Août 2025, 15:45</small>
+                        </div>
+                        <div style="color: #e74c3c;">-500 HTG</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Page -->
+    <div id="admin-page" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Espace Administrateur</h2>
+                <p>Gestion des utilisateurs et activités</p>
+            </div>
+
+            <div class="admin-section">
+                <h3>Liste des Utilisateurs</h3>
+                <table class="user-list">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Téléphone</th>
+                            <th>Natcash</th>
+                            <th>Date d'inscription</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <!-- Les utilisateurs seront chargés ici -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-section">
+                <h3>Activités des Utilisateurs</h3>
+                <table class="activity-table">
+                    <thead>
+                        <tr>
+                            <th>Utilisateur</th>
+                            <th>Action</th>
+                            <th>Montant</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activities-table-body">
+                        <!-- Les activités seront chargées ici -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Page -->
+    <div id="card-page" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Ma Carte Virtuelle</h2>
+                <p>Utilisez cette carte pour vos achats en ligne</p>
+            </div>
+
+            <div class="virtual-card">
+                <div class="card-logo">Marcarte</div>
+                <div class="card-chip"></div>
+                <div class="card-number">4 1 2 3 • • • • • • • • 9 8 7 6</div>
+                <div class="card-details">
+                    <div class="card-holder">
+                        <span class="card-label">TITULAIRE</span>
+                        <span class="card-info" id="card-holder">JEAN DUPONT</span>
+                    </div>
+                    <div class="card-expiry">
+                        <span class="card-label">EXPIRE</span>
+                        <span class="card-info">09/28</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                <button class="btn" onclick="showCardDetails()">
+                    <i class="fas fa-eye"></i> Voir les détails
+                </button>
+                <button class="btn" onclick="generateNewCard()">
+                    <i class="fas fa-sync"></i> Régénérer
+                </button>
+            </div>
+
+            <div class="form-card">
+                <h3>Transactions de la Carte</h3>
+                <ul class="activity-list">
+                    <li class="activity-item">
+                        <div>
+                            <p>Amazon Achat</p>
+                            <small>10 Sep 2025, 14:22</small>
+                        </div>
+                        <div style="color: #e74c3c;">-25.00 USD</div>
+                    </li>
+                    <li class="activity-item">
+                        <div>
+                            <p>Netflix Abonnement</p>
+                            <small>05 Sep 2025, 08:15</small>
+                        </div>
+                        <div style="color: #e74c3c;">-12.99 USD</div>
+                    </li>
+                    <li class="activity-item">
+                        <div>
+                            <p>Google Play</p>
+                            <small>01 Sep 2025, 19:40</small>
+                        </div>
+                        <div style="color: #e74c3c;">-5.99 USD</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deposit Page avec PayPal -->
+    <div id="deposit-page" class="page">
+        <div class="container">
+            <h2>Faire un Dépôt</h2>
+            <div class="form-card">
+                <h3>Via Natcash</h3>
+                <form id="deposit-form">
+                    <div class="form-group">
+                        <label for="deposit-amount">Montant (HTG)</label>
+                        <input type="number" id="deposit-amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="natcash-transaction">ID de Transaction Natcash</label>
+                        <input type="text" id="natcash-transaction" required>
+                    </div>
+                    <button type="submit" class="btn">Déposer</button>
+                </form>
+                <p style="margin-top: 1rem;">Commission: 0.5%</p>
+            </div>
+
+            <div class="form-card">
+                <h3>Via PayPal</h3>
+                <p>Effectuez un dépôt en USD via PayPal</p>
+                <div class="paypal-container" id="paypal-button-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="withdraw-page" class="page">
+        <div class="container">
+            <h2>Faire un Retrait</h2>
+            <div class="form-card">
+                <h3>Vers Natcash</h3>
+                <form id="withdraw-form">
+                    <div class="form-group">
+                        <label for="withdraw-amount">Montant (HTG)</label>
+                        <input type="number" id="withdraw-amount" required>
+                    </div>
+                    <button type="submit" class="btn">Retirer</button>
+                </form>
+                <p style="margin-top: 1rem;">Frais: 1.5%</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="main-footer" style="display: none;">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">À propos</a>
+                <a href="#">Contact</a>
+                <a href="#">Conditions d'utilisation</a>
+                <a href="#">Politique de confidentialité</a>
+            </div>
+            <p>&copy; 2025 Marcarte. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Inclure Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <!-- Inclure PayPal SDK -->
+    <script src="https://www.paypal.com/sdk/js?client-id=VOTRE_ID_CLIENT_PAYPAL&currency=USD"></script>
+    
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
